@@ -55,7 +55,7 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"  # Краткое описание DAG
 args = {
     "owner": OWNER,  # Указываем владельца всех задач DAG
 
-    "start_date": pendulum.datetime(2025, 5, 1, tz="Europe/Moscow"),
+    "start_date": pendulum.datetime(2026, 12, 1, tz="Europe/Moscow"),
     # Дата, начиная с которой Airflow должен планировать запуски DAG
     # Часовой пояс: Москва
 
