@@ -1,5 +1,5 @@
 # pet_project
 pet_project
 '''bash
-python3.13.14 -m venv venv
+python3.12 -m venv venv
 '''
