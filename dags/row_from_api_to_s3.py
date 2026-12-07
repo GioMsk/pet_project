@@ -8,7 +8,7 @@ from airflow.operators.empty import EmptyOperator
 from airflow.operators.python import PythonOperator
 
 # Конфигурация DAG
-OWNER = "GioMSK"
+OWNER = "GioMsk"
 DAG_ID = "row_from_api_to_s3"
 
 # Используемые таблицы в DAG

@@ -9,7 +9,7 @@ from airflow.operators.python import PythonOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
 # Конфигурация DAG
-OWNER = "i.korsakov"
+OWNER = "GioMsk"
 DAG_ID = "row_from_s3_to_pg"
 
 # Используемые таблицы в DAG
@@ -64,7 +64,7 @@ def get_and_transfer_raw_data_to_ods_pg(**context):
         INSTALL postgres;
         LOAD postgres;
 
-        
+
         SET s3_url_style = 'path';
         SET s3_endpoint = 'minio:9000';
         SET s3_access_key_id = '{ACCESS_KEY}';
