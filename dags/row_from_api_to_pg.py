@@ -10,7 +10,7 @@ from airflow.sensors.external_task import ExternalTaskSensor
 
 # Конфигурация DAG
 OWNER = "i.korsakov"
-DAG_ID = "raw_from_s3_to_pg"
+DAG_ID = "row_from_s3_to_pg"
 
 # Используемые таблицы в DAG
 LAYER = "raw"
@@ -60,6 +60,11 @@ def get_and_transfer_raw_data_to_ods_pg(**context):
         SET TIMEZONE='UTC';
         INSTALL httpfs;
         LOAD httpfs;
+
+        INSTALL postgres;
+        LOAD postgres;
+
+        
         SET s3_url_style = 'path';
         SET s3_endpoint = 'minio:9000';
         SET s3_access_key_id = '{ACCESS_KEY}';
@@ -151,7 +156,7 @@ with DAG(
 
     sensor_on_raw_layer = ExternalTaskSensor(
         task_id="sensor_on_raw_layer",
-        external_dag_id="raw_from_api_to_s3",
+        external_dag_id="row_from_api_to_s3",
         allowed_states=["success"],
         mode="reschedule",
         timeout=360000,  # длительность работы сенсора
