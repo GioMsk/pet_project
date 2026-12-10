@@ -26,7 +26,7 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 args = {
     "owner": OWNER,
     "start_date": pendulum.datetime(2026, 12, 1, tz="Europe/Moscow"),
-    "catchup": False,
+    "catchup": True,
     "retries": 3,
     "retry_delay": pendulum.duration(hours=1),
 }
@@ -50,7 +50,7 @@ with DAG(
 
     sensor_on_raw_layer = ExternalTaskSensor(
         task_id="sensor_on_raw_layer",
-        external_dag_id="row_from_s3_to_pg",
+        external_dag_id="raw_from_s3_to_pg",
         allowed_states=["success"],
         mode="reschedule",
         timeout=360000,  # длительность работы сенсора
