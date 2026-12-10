@@ -9,7 +9,7 @@ from airflow.operators.python import PythonOperator
 
 # Конфигурация DAG
 OWNER = "GioMsk"
-DAG_ID = "row_from_api_to_s3"
+DAG_ID = "raw_from_api_to_s3"
 
 # Используемые таблицы в DAG
 LAYER = "raw"
@@ -28,7 +28,7 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 args = {
     "owner": OWNER,
     "start_date": pendulum.datetime(2026, 12, 1, tz="Europe/Moscow"),
-    "catchup": False,
+    "catchup": True,
     "retries": 3,
     "retry_delay": pendulum.duration(hours=1),
 }
