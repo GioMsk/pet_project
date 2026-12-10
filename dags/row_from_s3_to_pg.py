@@ -10,7 +10,7 @@ from airflow.sensors.external_task import ExternalTaskSensor
 
 # Конфигурация DAG
 OWNER = "GioMsk"
-DAG_ID = "row_from_api_to_pg"
+DAG_ID = "row_from_s3_to_pg"
 
 # Используемые таблицы в DAG
 LAYER = "raw"
