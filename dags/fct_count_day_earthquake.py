@@ -5,7 +5,7 @@ from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
 # Конфигурация DAG
-OWNER = "GioMsk"
+OWNER = "i.korsakov"
 DAG_ID = "fct_count_day_earthquake"
 
 # Используемые таблицы в DAG
@@ -25,8 +25,8 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 
 args = {
     "owner": OWNER,
-    "start_date": pendulum.datetime(2026, 12, 1, tz="Europe/Moscow"),
-    "catchup": False,
+    "start_date": pendulum.datetime(2025, 5, 1, tz="Europe/Moscow"),
+    "catchup": True,
     "retries": 3,
     "retry_delay": pendulum.duration(hours=1),
 }
